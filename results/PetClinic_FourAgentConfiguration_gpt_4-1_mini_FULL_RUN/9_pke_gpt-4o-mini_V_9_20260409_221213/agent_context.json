@@ -1,0 +1,427 @@
+{
+  "user_message": "Execute the following test case in Gherkin syntax on the provided web application:\n\nGiven this is the current URL: \"http://localhost:8080/owners/3/pets/3/visits/new\"\nWhen I add a visit for the pet \"Rosy\" of the existing owner \"Eduardo Rodriquez\" on \"23rd May 2024\" about \"paw injury\"\nThen the pet \"Rosy\" has an appointment about \"paw injury\" on \"23rd May 2024\"",
+  "task": "FILL_FORM:{date:2024-05-23,description:paw injury}",
+  "state": {
+    "url": "http://localhost:8080/owners/3;jsessionid=B7A866EC723230BA1566808A212F416E",
+    "simplified_dom": "[413]<a />\n[457]<a title=home page />\n\tHome\n[469]<a title=find owners />\n\tFind Owners\n[481]<a title=veterinarians />\n\tVeterinarians\n[493]<a title=trigger a RuntimeException to see how it is handled />\n\tError\nOwner Information\n[522]<tr />\n\tName\n\t[527]<td />\n\t\tEduardo Rodriquez\n[532]<tr />\n\tAddress\n\t[537]<td />\n\t\t2693 Commerce St.\n[541]<tr />\n\tCity\n\t[546]<td />\n\t\tMcFarland\n[550]<tr />\n\tTelephone\n\t[555]<td />\n\t\t6085558763\n[560]<a />\n\tEdit Owner\n[563]<a />\n\tAdd New Pet\nPets and Visits\n[577]<tr />\n\t[579]<td />\n\t\tName\n\t\tJewel\n\t\tBirth Date\n\t\t2010-03-07\n\t\tType\n\t\tdog\n\t[603]<td />\n\t\t[609]<tr />\n\t\t\tVisit Date\n\t\t\tDescription\n\t\t[620]<tr />\n\t\t\t[622]<td />\n\t\t\t\t[623]<a />\n\t\t\t\t\tEdit Pet\n\t\t\t[626]<td />\n\t\t\t\t[627]<a />\n\t\t\t\t\tAdd Visit\n[634]<tr />\n\t[636]<td />\n\t\tName\n\t\tRosy\n\t\tBirth Date\n\t\t2011-04-17\n\t\tType\n\t\tdog\n\t[660]<td />\n\t\t[666]<tr />\n\t\t\tVisit Date\n\t\t\tDescription\n\t\t[677]<tr />\n\t\t\t[679]<td />\n\t\t\t\t2024-05-23\n\t\t\t[682]<td />\n\t\t\t\tpaw injury\n\t\t[686]<tr />\n\t\t\t[688]<td />\n\t\t\t\t[689]<a />\n\t\t\t\t\tEdit Pet\n\t\t\t[692]<td />\n\t\t\t\t[693]<a />\n\t\t\t\t\tAdd Visit"
+  },
+  "messages": [
+    {
+      "content": null,
+      "refusal": null,
+      "role": "assistant",
+      "annotations": [],
+      "tool_calls": [
+        {
+          "id": "call_54nRtdcoIrYa6D3NUp9h6WEF",
+          "function": {
+            "arguments": "{}",
+            "name": "get_current_url"
+          },
+          "type": "function"
+        }
+      ],
+      "name": "analyst"
+    },
+    {
+      "role": "tool",
+      "content": "http://localhost:8080/",
+      "tool_call_id": "call_54nRtdcoIrYa6D3NUp9h6WEF"
+    },
+    {
+      "role": "assistant",
+      "content": "1. Current test objective:\n   Navigate to the URL \"http://localhost:8080/owners/3/pets/3/visits/new\" and add a visit for the pet \"Rosy\" of the existing owner \"Eduardo Rodriquez\" on \"23rd May 2024\" about \"paw injury\". Then verify that the visit has been added correctly.\n\n2. Observed state summary:\n   The current URL is \"http://localhost:8080/\", which is the home page. The page contains navigation links such as \"Home\", \"Find Owners\", \"Veterinarians\", and \"Error\". The target URL for the test is not yet reached.\n\n3. Next action to perform:\n   Navigate to the URL \"http://localhost:8080/owners/3/pets/3/visits/new\" to reach the visit creation page for the pet \"Rosy\".",
+      "name": "analyst"
+    },
+    {
+      "content": null,
+      "refusal": null,
+      "role": "assistant",
+      "annotations": [],
+      "tool_calls": [
+        {
+          "id": "call_NawEAAS569JHC1DY9bx9kod8",
+          "function": {
+            "arguments": "{\"action\":\"NAVIGATE:TO:http://localhost:8080/owners/3/pets/3/visits/new\"}",
+            "name": "perform_action"
+          },
+          "type": "function"
+        }
+      ],
+      "name": "coordinator"
+    },
+    {
+      "role": "tool",
+      "content": "NAVIGATE:TO:http://localhost:8080/owners/3/pets/3/visits/new",
+      "tool_call_id": "call_NawEAAS569JHC1DY9bx9kod8"
+    },
+    {
+      "role": "assistant",
+      "content": "Execution result: is_done=True success=True judgement=JudgementResult(reasoning=\"The user task was to navigate to the URL http://localhost:8080/owners/3/pets/3/visits/new and then stop without performing any further actions. The agent correctly executed this navigation in the first step and then immediately issued a done action confirming successful completion. There were no additional user requirements beyond navigation, so the agent's actions fully satisfy the task. The output matches exactly what was requested, with no extraneous actions or errors. The tool usage was appropriate and effective, with no indication of browser issues or captcha encountered. Overall, the agent demonstrated clear reasoning by following instructions precisely and stopping after completing the required navigation.\", verdict=True, failure_reason='', impossible_task=False, reached_captcha=False) error=None attachments=[] images=None long_term_memory='Task completed: True - Navigation to http://localhost:8080/owners/3/pets/3/visits/new completed successfully. No further ac - 33 more characters' extracted_content='Navigation to http://localhost:8080/owners/3/pets/3/visits/new completed successfully. No further actions were requested by the user.' include_extracted_content_only_once=False metadata=None include_in_memory=False,\n\n                Current state: {\n  \"url\": \"http://localhost:8080/owners/3/pets/3/visits/new\",\n  \"simplified_dom\": \"[144]<a />\\n[186]<a title=home page />\\n\\tHome\\n[198]<a title=find owners />\\n\\tFind Owners\\n[210]<a title=veterinarians />\\n\\tVeterinarians\\n[222]<a title=trigger a RuntimeException to see how it is handled />\\n\\tError\\nNew \\n    Visit\\nPet\\n[250]<tr />\\n\\tName\\n\\tBirth Date\\n\\tType\\n\\tOwner\\n[267]<tr />\\n\\t[269]<td />\\n\\t\\tRosy\\n\\t[272]<td />\\n\\t\\t2011-04-17\\n\\t[275]<td />\\n\\t\\tdog\\n\\t[278]<td />\\n\\t\\tEduardo Rodriquez\\nDate\\n|SHADOW(open)|[138]<input type=date id=date name=date value=2026-04-09 format=YYYY-MM-DD placeholder=YYYY-MM-DD />\\nDescription\\n|SHADOW(open)|[139]<input type=text id=description />\\n[323]<button type=submit />\\n\\tAdd Visit\\nPrevious Visits\\n[337]<tr />\\n\\tDate\\n\\tDescription\"\n}",
+      "name": "browser"
+    },
+    {
+      "content": null,
+      "refusal": null,
+      "role": "assistant",
+      "annotations": [],
+      "tool_calls": [
+        {
+          "id": "call_gERkbF0CylwyHj6l6PozBJrh",
+          "function": {
+            "arguments": "{\"selector\": \"input#date\"}",
+            "name": "dom_exists_selector"
+          },
+          "type": "function"
+        },
+        {
+          "id": "call_r597TorhVBjnhpGBtAeBCtFs",
+          "function": {
+            "arguments": "{\"selector\": \"input#description\"}",
+            "name": "dom_exists_selector"
+          },
+          "type": "function"
+        },
+        {
+          "id": "call_CjSqba4g1tTahb6eF6rBahoz",
+          "function": {
+            "arguments": "{\"selector\": \"button[type=submit]\"}",
+            "name": "dom_exists_selector"
+          },
+          "type": "function"
+        }
+      ],
+      "name": "observer"
+    },
+    {
+      "role": "tool",
+      "content": "True",
+      "tool_call_id": "call_gERkbF0CylwyHj6l6PozBJrh"
+    },
+    {
+      "role": "tool",
+      "content": "True",
+      "tool_call_id": "call_r597TorhVBjnhpGBtAeBCtFs"
+    },
+    {
+      "role": "tool",
+      "content": "True",
+      "tool_call_id": "call_CjSqba4g1tTahb6eF6rBahoz"
+    },
+    {
+      "role": "assistant",
+      "content": "Status: ON_TRACK\nReason: The current page URL is correct for adding a new visit for pet \"Rosy\" owned by \"Eduardo Rodriquez\". The page contains the necessary input fields for date and description, as well as the submit button to add the visit.\nExpected vs Observed: Expected to be on the visit creation page with input fields for date and description and a submit button; observed exactly that.\nRecommended adjustment: Proceed to fill in the visit details and submit the form to add the visit.",
+      "name": "observer"
+    },
+    {
+      "content": "1. Current test objective:\n   Add a visit for the pet \"Rosy\" of the existing owner \"Eduardo Rodriquez\" on \"23rd May 2024\" about \"paw injury\" and verify the visit is recorded.\n\n2. Observed state summary:\n   The current page is the visit creation form for pet \"Rosy\" owned by \"Eduardo Rodriquez\". The form contains a date input (currently set to 2026-04-09) and a description input, along with a submit button labeled \"Add Visit\".\n\n3. Next action to perform:\n   Fill in the visit form with date \"2024-05-23\" and description \"paw injury\" and submit the form to add the visit.",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": [],
+      "tool_calls": [
+        {
+          "id": "call_A9YyCi1ukuRTki2YgUbwzPr1",
+          "function": {
+            "arguments": "{\"selector\":\"button[type=submit]\"}",
+            "name": "dom_exists_selector"
+          },
+          "type": "function"
+        }
+      ],
+      "name": "analyst"
+    },
+    {
+      "role": "tool",
+      "content": "True",
+      "tool_call_id": "call_A9YyCi1ukuRTki2YgUbwzPr1"
+    },
+    {
+      "content": null,
+      "refusal": null,
+      "role": "assistant",
+      "annotations": [],
+      "tool_calls": [
+        {
+          "id": "call_w3bYMeSSRR1L29liA3Yn8ciX",
+          "function": {
+            "arguments": "{}",
+            "name": "get_all_ids"
+          },
+          "type": "function"
+        }
+      ],
+      "name": "analyst"
+    },
+    {
+      "role": "tool",
+      "content": "[\"main-navbar\", \"date\", \"description\"]",
+      "tool_call_id": "call_w3bYMeSSRR1L29liA3Yn8ciX"
+    },
+    {
+      "content": null,
+      "refusal": null,
+      "role": "assistant",
+      "annotations": [],
+      "tool_calls": [
+        {
+          "id": "call_6gELa8DJ4wvt8tGkeCAwTeeT",
+          "function": {
+            "arguments": "{\"selector\":\"body\"}",
+            "name": "dom_get_text"
+          },
+          "type": "function"
+        }
+      ],
+      "name": "analyst"
+    },
+    {
+      "role": "tool",
+      "content": " HOME\n FIND OWNERS\n VETERINARIANS\n ERROR\nNew Visit\nPet\nName\tBirth Date\tType\tOwner\nRosy\t2011-04-17\tdog\tEduardo Rodriquez\nDate\nDescription\nAdd Visit\n\nPrevious Visits\nDate\tDescription\n\n\n",
+      "tool_call_id": "call_6gELa8DJ4wvt8tGkeCAwTeeT"
+    },
+    {
+      "content": "1. Current test objective:\n   Add a visit for the pet \"Rosy\" of the existing owner \"Eduardo Rodriquez\" on \"23rd May 2024\" about \"paw injury\" and verify the visit is recorded.\n\n2. Observed state summary:\n   The page is the \"New Visit\" form for pet \"Rosy\" owned by \"Eduardo Rodriquez\". The form has input fields for date (id=\"date\") and description (id=\"description\"), and a submit button labeled \"Add Visit\". There are no previous visits listed yet.\n\n3. Next action to perform:\n   Fill the form inputs with date=\"2024-05-23\" and description=\"paw injury\" and submit the form by clicking the \"Add Visit\" button.",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": [],
+      "tool_calls": [
+        {
+          "id": "call_CcufOA6qtEti0VYx95qoT2e8",
+          "function": {
+            "arguments": "{\"selector\":\"input#date\"}",
+            "name": "dom_exists_selector"
+          },
+          "type": "function"
+        }
+      ],
+      "name": "analyst"
+    },
+    {
+      "role": "tool",
+      "content": "True",
+      "tool_call_id": "call_CcufOA6qtEti0VYx95qoT2e8"
+    },
+    {
+      "role": "assistant",
+      "content": "1. Current test objective:\n   Add a visit for the pet \"Rosy\" of the existing owner \"Eduardo Rodriquez\" on \"23rd May 2024\" about \"paw injury\" and verify the visit is recorded.\n\n2. Observed state summary:\n   The page is the visit creation form for pet \"Rosy\" with input fields for date and description and a submit button.\n\n3. Next action to perform:\n   Fill the form with date \"2024-05-23\" and description \"paw injury\" and submit the form.\n{\n  \"action\": \"fill_form_and_submit\",\n  \"inputs\": {\n    \"date\": \"2024-05-23\",\n    \"description\": \"paw injury\"\n  },\n  \"submit_selector\": \"button[type=submit]\"\n}",
+      "name": "analyst"
+    },
+    {
+      "content": null,
+      "refusal": null,
+      "role": "assistant",
+      "annotations": [],
+      "tool_calls": [
+        {
+          "id": "call_10DTHboSQ51bjDEHT6zpDStx",
+          "function": {
+            "arguments": "{\"action\":\"FILL_FORM:{date:2024-05-23,description:paw injury}\"}",
+            "name": "perform_action"
+          },
+          "type": "function"
+        }
+      ],
+      "name": "coordinator"
+    },
+    {
+      "role": "tool",
+      "content": "FILL_FORM:{date:2024-05-23,description:paw injury}",
+      "tool_call_id": "call_10DTHboSQ51bjDEHT6zpDStx"
+    },
+    {
+      "role": "assistant",
+      "content": "Execution result: is_done=True success=True judgement=JudgementResult(reasoning=\"The user requested to fill a form with the date '2024-05-23' and description 'paw injury' and then stop. The agent correctly identified the relevant input fields, cleared them, and typed in the exact requested values. It then clicked the 'Add Visit' button to submit the form. The agent's final confirmation states that the form was successfully filled, submitted, and confirmed by the appearance of the new visit entry on the page, indicating successful completion. The output matches exactly what was requested with no extraneous actions or information. There is no indication of any captcha or technical issues. Overall, the agent demonstrated effective tool usage, proper browser handling, and fulfilled all key user requirements precisely.\", verdict=True, failure_reason='', impossible_task=False, reached_captcha=False) error=None attachments=[] images=None long_term_memory=\"Task completed: True - The form was successfully filled with date '2024-05-23' and description 'paw injury', submitted, and - 93 more characters\" extracted_content=\"The form was successfully filled with date '2024-05-23' and description 'paw injury', submitted, and confirmed by the appearance of the new visit entry on the page. Task completed as requested.\" include_extracted_content_only_once=False metadata=None include_in_memory=False,\n\n                Current state: {\n  \"url\": \"http://localhost:8080/owners/3;jsessionid=B7A866EC723230BA1566808A212F416E\",\n  \"simplified_dom\": \"[413]<a />\\n[457]<a title=home page />\\n\\tHome\\n[469]<a title=find owners />\\n\\tFind Owners\\n[481]<a title=veterinarians />\\n\\tVeterinarians\\n[493]<a title=trigger a RuntimeException to see how it is handled />\\n\\tError\\nOwner Information\\n[522]<tr />\\n\\tName\\n\\t[527]<td />\\n\\t\\tEduardo Rodriquez\\n[532]<tr />\\n\\tAddress\\n\\t[537]<td />\\n\\t\\t2693 Commerce St.\\n[541]<tr />\\n\\tCity\\n\\t[546]<td />\\n\\t\\tMcFarland\\n[550]<tr />\\n\\tTelephone\\n\\t[555]<td />\\n\\t\\t6085558763\\n[560]<a />\\n\\tEdit Owner\\n[563]<a />\\n\\tAdd New Pet\\nPets and Visits\\n[577]<tr />\\n\\t[579]<td />\\n\\t\\tName\\n\\t\\tJewel\\n\\t\\tBirth Date\\n\\t\\t2010-03-07\\n\\t\\tType\\n\\t\\tdog\\n\\t[603]<td />\\n\\t\\t[609]<tr />\\n\\t\\t\\tVisit Date\\n\\t\\t\\tDescription\\n\\t\\t[620]<tr />\\n\\t\\t\\t[622]<td />\\n\\t\\t\\t\\t[623]<a />\\n\\t\\t\\t\\t\\tEdit Pet\\n\\t\\t\\t[626]<td />\\n\\t\\t\\t\\t[627]<a />\\n\\t\\t\\t\\t\\tAdd Visit\\n[634]<tr />\\n\\t[636]<td />\\n\\t\\tName\\n\\t\\tRosy\\n\\t\\tBirth Date\\n\\t\\t2011-04-17\\n\\t\\tType\\n\\t\\tdog\\n\\t[660]<td />\\n\\t\\t[666]<tr />\\n\\t\\t\\tVisit Date\\n\\t\\t\\tDescription\\n\\t\\t[677]<tr />\\n\\t\\t\\t[679]<td />\\n\\t\\t\\t\\t2024-05-23\\n\\t\\t\\t[682]<td />\\n\\t\\t\\t\\tpaw injury\\n\\t\\t[686]<tr />\\n\\t\\t\\t[688]<td />\\n\\t\\t\\t\\t[689]<a />\\n\\t\\t\\t\\t\\tEdit Pet\\n\\t\\t\\t[692]<td />\\n\\t\\t\\t\\t[693]<a />\\n\\t\\t\\t\\t\\tAdd Visit\"\n}",
+      "name": "browser"
+    },
+    {
+      "role": "assistant",
+      "content": "Status: ON_TRACK\nReason: The page shows the owner \"Eduardo Rodriquez\" with pet \"Rosy\" and the newly added visit dated \"2024-05-23\" with description \"paw injury\" correctly listed under the pet's visits.\nExpected vs Observed: Expected to see the visit for \"Rosy\" on \"23rd May 2024\" about \"paw injury\"; observed the visit listed exactly as expected.\nRecommended adjustment: None needed; the test case has been successfully completed as intended.",
+      "name": "observer"
+    },
+    {
+      "role": "assistant",
+      "content": "1. Current test objective:\n   Confirm that the pet \"Rosy\" has an appointment about \"paw injury\" on \"23rd May 2024\" as added in the previous step.\n\n2. Observed state summary:\n   The current page shows owner \"Eduardo Rodriquez\" with pets \"Jewel\" and \"Rosy\". Under \"Rosy\", there is a visit listed with date \"2024-05-23\" and description \"paw injury\".\n\n3. Next action to perform:\n   Verify that the visit for \"Rosy\" on \"23rd May 2024\" with description \"paw injury\" is present on the page. Since it is visible, the test case is complete and successful. No further action is needed.",
+      "name": "analyst"
+    },
+    {
+      "content": null,
+      "refusal": null,
+      "role": "assistant",
+      "annotations": [],
+      "tool_calls": [
+        {
+          "id": "call_wewUgUqXUom8QJgXg7koe6oh",
+          "function": {
+            "arguments": "{\"reason\":\"The visit for pet 'Rosy' on '23rd May 2024' about 'paw injury' is present on the page, confirming the test case is complete and successful.\",\"passed\":true}",
+            "name": "stop"
+          },
+          "type": "function"
+        }
+      ],
+      "name": "coordinator"
+    },
+    {
+      "role": "tool",
+      "content": "Stop execution (PASSED): The visit for pet 'Rosy' on '23rd May 2024' about 'paw injury' is present on the page, confirming the test case is complete and successful.",
+      "tool_call_id": "call_wewUgUqXUom8QJgXg7koe6oh"
+    }
+  ],
+  "storage": {
+    "action_history": [
+      "NAVIGATE:TO:http://localhost:8080/owners/3/pets/3/visits/new",
+      "FILL_FORM:{date:2024-05-23,description:paw injury}"
+    ],
+    "iterations": 3,
+    "screenshots_path": "PetClinic_FourAgentConfiguration/9_pke_gpt-4o-mini_V_9_20260409_221213/screenshots",
+    "logs_path": "PetClinic_FourAgentConfiguration/9_pke_gpt-4o-mini_V_9_20260409_221213/logs.txt",
+    "context_filename": "PetClinic_FourAgentConfiguration/9_pke_gpt-4o-mini_V_9_20260409_221213/agent_context.json",
+    "last_tool_calls": [],
+    "token_usage": [
+      {
+        "agent": "analyst",
+        "usage": {
+          "prompt_tokens": 620,
+          "completion_tokens": 12,
+          "total_tokens": 632
+        }
+      },
+      {
+        "agent": "analyst",
+        "usage": {
+          "prompt_tokens": 650,
+          "completion_tokens": 184,
+          "total_tokens": 834
+        }
+      },
+      {
+        "agent": "coordinator",
+        "usage": {
+          "prompt_tokens": 1038,
+          "completion_tokens": 37,
+          "total_tokens": 1075
+        }
+      },
+      {
+        "agent": "browser",
+        "usage": {
+          "prompt_tokens": 9937,
+          "completion_tokens": 410,
+          "total_tokens": 10347
+        }
+      },
+      {
+        "agent": "observer",
+        "usage": {
+          "prompt_tokens": 1645,
+          "completion_tokens": 70,
+          "total_tokens": 1715
+        }
+      },
+      {
+        "agent": "observer",
+        "usage": {
+          "prompt_tokens": 1735,
+          "completion_tokens": 106,
+          "total_tokens": 1841
+        }
+      },
+      {
+        "agent": "analyst",
+        "usage": {
+          "prompt_tokens": 1853,
+          "completion_tokens": 173,
+          "total_tokens": 2026
+        }
+      },
+      {
+        "agent": "analyst",
+        "usage": {
+          "prompt_tokens": 2043,
+          "completion_tokens": 12,
+          "total_tokens": 2055
+        }
+      },
+      {
+        "agent": "analyst",
+        "usage": {
+          "prompt_tokens": 2076,
+          "completion_tokens": 16,
+          "total_tokens": 2092
+        }
+      },
+      {
+        "agent": "analyst",
+        "usage": {
+          "prompt_tokens": 2161,
+          "completion_tokens": 178,
+          "total_tokens": 2339
+        }
+      },
+      {
+        "agent": "analyst",
+        "usage": {
+          "prompt_tokens": 2356,
+          "completion_tokens": 168,
+          "total_tokens": 2524
+        }
+      },
+      {
+        "agent": "coordinator",
+        "usage": {
+          "prompt_tokens": 2726,
+          "completion_tokens": 32,
+          "total_tokens": 2758
+        }
+      },
+      {
+        "agent": "browser",
+        "usage": {
+          "prompt_tokens": 18470,
+          "completion_tokens": 770,
+          "total_tokens": 19240
+        }
+      },
+      {
+        "agent": "observer",
+        "usage": {
+          "prompt_tokens": 3739,
+          "completion_tokens": 108,
+          "total_tokens": 3847
+        }
+      },
+      {
+        "agent": "analyst",
+        "usage": {
+          "prompt_tokens": 3859,
+          "completion_tokens": 155,
+          "total_tokens": 4014
+        }
+      },
+      {
+        "agent": "coordinator",
+        "usage": {
+          "prompt_tokens": 4218,
+          "completion_tokens": 53,
+          "total_tokens": 4271
+        }
+      }
+    ],
+    "latest_success": true,
+    "latest_judgement": "\"reasoning=\\\"The user requested to fill a form with the date '2024-05-23' and description 'paw injury' and then stop. The agent correctly identified the relevant input fields, cleared them, and typed in the exact requested values. It then clicked the 'Add Visit' button to submit the form. The agent's final confirmation states that the form was successfully filled, submitted, and confirmed by the appearance of the new visit entry on the page, indicating successful completion. The output matches exactly what was requested with no extraneous actions or information. There is no indication of any captcha or technical issues. Overall, the agent demonstrated effective tool usage, proper browser handling, and fulfilled all key user requirements precisely.\\\" verdict=True failure_reason='' impossible_task=False reached_captcha=False\"",
+    "urls_after_step": [
+      {
+        "step": 1,
+        "url": "http://localhost:8080/owners/3/pets/3/visits/new"
+      },
+      {
+        "step": 2,
+        "url": "http://localhost:8080/owners/3;jsessionid=B7A866EC723230BA1566808A212F416E"
+      },
+      {
+        "step": 3,
+        "url": "http://localhost:8080/owners/3;jsessionid=B7A866EC723230BA1566808A212F416E"
+      }
+    ],
+    "elapsed_time_s": 50.506479400006356
+  }
+}
